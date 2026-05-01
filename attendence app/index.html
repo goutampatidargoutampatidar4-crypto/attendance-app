@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Attendance Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h2>🎓 Smart Attendance Tracker</h2>
+  <button onclick="location.reload()">Reset</button>
+</div>
+
+<div class="card center">
+  <h1 id="percentText">0%</h1>
+  <small id="summary"></small>
+</div>
+
+<div class="card">
+  <input id="total" type="number" placeholder="Total Classes">
+  <input id="present" type="number" placeholder="Present Classes">
+  <input id="target" type="number" placeholder="Target %">
+  <button onclick="calculate()">Update</button>
+</div>
+
+<div class="card">
+  <h3>🤖 AI</h3>
+  <button onclick="runAI()">Generate Plan</button>
+  <div id="aiResult"></div>
+</div>
+
+<div class="card">
+  <h3>📊 Timetable</h3>
+  <button onclick="showToday()">Today</button>
+  <button onclick="currentClass()">Current</button>
+  <button onclick="nextClass()">Next</button>
+  <button onclick="checkBunkImpact()">Bunk Impact</button>
+  <button onclick="autoInput()">⚡ Auto Add</button>
+
+  <div id="outputBox"></div>
+</div>
+
+<div class="card">
+  <h2 id="avg">0%</h2>
+  <h3 id="statusText"></h3>
+
+  <!-- 📊 CHART -->
+  <canvas id="subjectChart"></canvas>
+</div>
+
+<div class="card">
+  <h3>Future Planner</h3>
+
+  <input id="futureAttend" type="number" placeholder="Attend">
+  <input id="futureBunk" type="number" placeholder="Bunk">
+
+  <button onclick="simplePredict()">Predict</button>
+  <button onclick="simpleMaxBunk()">Max Bunk</button>
+  <button onclick="simpleNeedAttend()">Need Attend</button>
+  <button onclick="todayDecision()">Today Decision</button>
+
+  <div id="predictionResult"></div>
+</div>
+
+<div class="card">
+  <h3>Subjects</h3>
+
+  <input id="subName" placeholder="Subject">
+  <input id="subTotal" type="number" placeholder="Total">
+  <input id="subPresent" type="number" placeholder="Present">
+
+  <button onclick="addSubject()">Add</button>
+  <button onclick="clearAllSubjects()">Clear</button>
+
+  <div id="subjectsList"></div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
