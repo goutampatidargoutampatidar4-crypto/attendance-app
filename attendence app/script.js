@@ -4,10 +4,24 @@ let chartInstance = null;
 
 // ===== SAVE =====
 function saveData(){
-  localStorage.setItem("subjects", JSON.stringify(subjects));
-}
-function saveWeek(){
-  localStorage.setItem("weekClasses", JSON.stringify(weekClasses));
+  let user = auth.currentUser;
+
+  if(!user){
+    console.log("User not logged in");
+    return;
+  }
+
+  db.collection("attendance")
+    .doc(user.uid)
+    .set({
+      subjects: subjects
+    })
+    .then(()=>{
+      console.log("✅ Data saved to Firebase");
+    })
+    .catch(err=>{
+      console.log(err);
+    });
 }
 
 // ===== CALCULATE =====
@@ -142,7 +156,11 @@ function autoInput(){
     weekClasses.push({day,subject,time});
   }
 
-  saveWeek();
+  function saveWeek(){
+  localStorage.setItem("weekClasses", JSON.stringify(weekClasses));
+}
+
+
   alert("Added!");
 }
 
@@ -210,3 +228,77 @@ function drawChart(){
 
 // ===== INIT =====
 renderSubjects();
+
+// ===== SIGNUP =====
+function signup(){
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("password").value;
+
+  auth.createUserWithEmailAndPassword(email, pass)
+    .then(()=>{
+      alert("✅ Account Created");
+    })
+    .catch(err=>{
+      alert(err.message);
+    });
+}
+
+// ===== LOGIN =====
+function login(){
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("password").value;
+
+  auth.signInWithEmailAndPassword(email, pass)
+    .then(()=>{
+      alert("✅ Login Success");
+    })
+    .catch(err=>{
+      alert(err.message);
+    });
+}
+
+// ===== LOGOUT =====
+function logout(){
+  auth.signOut();
+  alert("Logged out");
+}
+
+// ===== USER STATUS =====
+auth.onAuthStateChanged(user=>{
+  if(user){
+    document.getElementById("userStatus").innerText =
+      "👤 Logged in: " + user.email;
+  } else {
+    document.getElementById("userStatus").innerText =
+      "❌ Not Logged In";
+  }
+});
+
+
+function loadData(){
+  let user = auth.currentUser;
+
+  if(!user) return;
+
+  db.collection("attendance")
+    .doc(user.uid)
+    .get()
+    .then(doc=>{
+      if(doc.exists){
+        subjects = doc.data().subjects || [];
+        renderSubjects();
+      }
+    });
+}
+
+auth.onAuthStateChanged(user=>{
+  if(user){
+    document.getElementById("userStatus").innerText =
+      "👤 " + user.email;
+
+    loadData(); // 🔥 auto load
+  } else {
+    document.getElementById("userStatus").innerText =
+      "Not Logged In";
+  }
+});
